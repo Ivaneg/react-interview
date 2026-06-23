@@ -1,0 +1,43 @@
+@use "../../styles/variables" as v;
+
+.add-list-card {
+  background-color: transparent;
+  border: 2px dashed #333;
+  border-radius: 12px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+
+  .plus-icon {
+    font-size: 3rem;
+    color: #444;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s ease;
+  }
+
+  .label-text {
+    font-size: 1rem;
+    color: #888;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  &:hover {
+    border-color: #555;
+    background-color: rgba(255, 255, 255, 0.01);
+
+    .plus-icon {
+      color: #fff;
+    }
+
+    .label-text {
+      color: #fff;
+    }
+  }
+}

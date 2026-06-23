@@ -1,9 +1,13 @@
-import logo from 'assets/logo.png'
+import logo from './assets/logo.png'
+import { TodoListGrid } from './components/TodoListGrid/TodoListGrid'
 
 function App() {
   return (
     <>
-      <image scale={logo} />
+      <main style={{ backgroundColor: "#121212", minHeight: "100vh" }}>
+        <image scale={logo} />
+        <TodoListGrid />
+      </main>
     </>
   )
 }

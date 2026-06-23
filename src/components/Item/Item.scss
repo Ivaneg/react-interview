@@ -1,0 +1,98 @@
+@use "../../styles/variables" as v;
+
+.todo-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.25rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+
+    .delete-item-btn {
+      opacity: 1;
+    }
+  }
+
+  .item-left-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-grow: 1;
+    cursor: pointer;
+  }
+
+  .todo-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #555;
+    border-radius: 4px;
+    background-color: transparent;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &::before {
+      content: "✓";
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #ffffff;
+      transform: scale(0);
+      transition: transform 0.1s ease-in-out;
+    }
+
+    &:checked {
+      background-color: v.$accent-green;
+      border-color: v.$accent-green;
+
+      &::before {
+        transform: scale(1);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(76, 175, 80, 0.5);
+      outline-offset: 2px;
+    }
+  }
+
+  .todo-text {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .delete-item-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 0.25rem;
+    line-height: 1;
+    transition: opacity 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: v.$error-red;
+    }
+  }
+
+  &.is-completed {
+    .todo-text {
+      text-decoration: line-through;
+      color: #666666;
+      opacity: 0.7;
+    }
+
+    .todo-checkbox {
+      border-color: v.$accent-green;
+    }
+  }
+}
